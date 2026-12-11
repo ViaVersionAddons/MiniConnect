@@ -19,8 +19,8 @@ public class HAProxyEnableHandler {
 
     @EventHandler
     public void onViaProxyLoaded(final ViaProxyLoadedEvent event) {
-        ViaProxy.getConfig().setBackendHaProxy(false);
-        ViaProxy.getConfig().setAllowLegacyClientPassthrough(false);
+        ViaProxy.getConfig().getBackend().setHaProxy(false);
+        ViaProxy.getConfig().getProxy().setAllowLegacyClientPassthrough(false);
     }
 
     @EventHandler

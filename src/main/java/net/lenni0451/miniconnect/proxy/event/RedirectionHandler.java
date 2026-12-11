@@ -24,7 +24,7 @@ public class RedirectionHandler {
 
     @EventHandler
     public void onViaProxyLoaded(final ViaProxyLoadedEvent event) {
-        ViaProxy.getConfig().setTargetAddress(DUMMY_SOCKET_ADDRESS);
+        ViaProxy.getConfig().getBackend().setAddress(DUMMY_SOCKET_ADDRESS);
     }
 
     @EventHandler
@@ -59,7 +59,7 @@ public class RedirectionHandler {
     public void onConnect(final ConnectEvent event) {
         ConnectionInfo connectionInfo = event.getProxyConnection().getC2P().attr(AttributeKeys.CONNECTION_INFO).get();
         if (connectionInfo != null) {
-            event.getProxyConnection().setUserOptions(new UserOptions(null, connectionInfo.account()));
+            event.getProxyConnection().setUserOptions(new UserOptions(connectionInfo.account()));
         }
     }
 

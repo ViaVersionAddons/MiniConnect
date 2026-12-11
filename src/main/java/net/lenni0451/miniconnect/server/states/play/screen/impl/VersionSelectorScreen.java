@@ -31,7 +31,7 @@ public class VersionSelectorScreen extends Screen {
         versions = versions.subList(this.page * 45, Math.min(versions.size(), (this.page + 1) * 45));
         for (ProtocolVersion version : versions) {
             String item;
-            if (version == BedrockProtocolVersion.bedrockLatest) {
+            if (version == BedrockProtocolVersion.BEDROCK_LATEST) {
                 item = Items.BEDROCK;
             } else if (version.newerThanOrEqualTo(LegacyProtocolVersion.r1_0_0tor1_0_1)) {
                 item = Items.CRAFTING_TABLE;

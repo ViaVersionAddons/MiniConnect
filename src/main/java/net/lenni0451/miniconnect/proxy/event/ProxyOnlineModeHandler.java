@@ -36,12 +36,12 @@ public class ProxyOnlineModeHandler {
 
     @EventHandler
     public void onViaProxyLoaded(final ViaProxyLoadedEvent event) {
-        ViaProxy.getConfig().setProxyOnlineMode(true);
+        ViaProxy.getConfig().getFrontend().setOnlineMode(true);
     }
 
     @EventHandler
     public void onShouldVerifyOnlineMode(final ShouldVerifyOnlineModeEvent event) {
-        UUID uuid = event.getProxyConnection().getGameProfile().getId();
+        UUID uuid = event.getProxyConnection().getGameProfile().id();
         if (Main.getInstance().getStateRegistry().getVerificationQueue().contains(uuid)) {
             event.setCancelled(false); //Enforce online mode verification
         } else {
